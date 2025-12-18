@@ -1,0 +1,104 @@
+/* =========================================
+   1. KONFIGURASI TEMA (CSS VARIABLES)
+   ========================================= */
+   :root {
+    /* DARK MODE (Default) */
+    --bg-body: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.4);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --primary-glow: #6366f1; /* Indigo Neon */
+    --accent-glow: #8b5cf6;  /* Purple Neon */
+    --input-bg: rgba(0, 0, 0, 0.2);
+    --blob-opacity: 0.4;
+}
+
+/* LIGHT MODE OVERRIDE */
+[data-theme="light"] {
+    --bg-body: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.65);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-glass: rgba(255, 255, 255, 0.6);
+    --shadow-glass: 0 8px 32px rgba(148, 163, 184, 0.15);
+    --primary-glow: #4f46e5;
+    --accent-glow: #7c3aed;
+    --input-bg: rgba(255, 255, 255, 0.5);
+    --blob-opacity: 0.15;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   2. ANIMASI BACKGROUND (Hanya Blobs)
+   ========================================= */
+.bg-blobs { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.blob { 
+    position: absolute; border-radius: 50%; filter: blur(80px); 
+    opacity: var(--blob-opacity); animation: moveBlob 10s infinite alternate; transition: opacity 0.5s; 
+}
+
+.blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary-glow); }
+.blob-2 { bottom: -10%; right: -10%; width: 500px; height: 500px; background: var(--accent-glow); animation-delay: -5s; }
+
+@keyframes moveBlob { 0% { transform: translate(0, 0); } 100% { transform: translate(40px, 60px); } }
+
+/* (ANIMASI FLOATING SUDAH DIHAPUS DARI SINI) */
+
+/* =========================================
+   3. GLASS CARD & 3D TILT
+   ========================================= */
+.glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    box-shadow: var(--shadow-glass);
+    
+    /* Konfigurasi 3D */
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: transform 0.1s; 
+}
+
+/* Hover Glow */
+.glass:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.15), inset 0 0 0 1px rgba(99, 102, 241, 0.1);
+}
+
+/* =========================================
+   4. KOMPONEN UI OVERRIDE
+   ========================================= */
+.navbar-glass { background: var(--bg-card); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-glass); }
+
+.form-control, .form-select, .input-group-text {
+    background-color: var(--input-bg) !important; border: 1px solid var(--border-glass) !important;
+    color: var(--text-main) !important; border-radius: 12px;
+}
+.form-control:focus { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3); border-color: var(--primary-glow) !important; }
+
+.table { --bs-table-color: var(--text-main); --bs-table-bg: transparent; --bs-table-border-color: var(--border-glass); }
+.table tbody tr:hover { background: rgba(125, 125, 125, 0.05); }
+
+.modal-content { background: var(--bg-body); border: 1px solid var(--border-glass); color: var(--text-main); border-radius: 20px; }
+.btn-close { filter: invert(1); opacity: 0.8; }
+[data-theme="light"] .btn-close { filter: none; }
+
+.btn-theme {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--input-bg); border: 1px solid var(--border-glass); color: var(--text-main); cursor: pointer; transition: 0.3s;
+}
+.btn-theme:hover { background: var(--primary-glow); color: white; border-color: transparent; }
